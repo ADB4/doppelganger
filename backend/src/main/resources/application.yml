@@ -1,0 +1,32 @@
+spring:
+  application:
+    name: doppelganger
+  datasource:
+    url: jdbc:postgresql://localhost:5432/persondb
+    username: person
+    password: person
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      # 'none', not 'validate': the query playground can drop the person table, and
+      # validate would then block boot before the self-healing rebuild can run.
+      ddl-auto: none
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        default_schema: public
+        jdbc:
+          batch_size: 500
+        order_inserts: true
+    open-in-view: false
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+server:
+  port: 8080
+
+logging:
+  level:
+    org.hibernate.SQL: DEBUG
+    com.example.person: DEBUG
