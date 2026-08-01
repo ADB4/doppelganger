@@ -1,0 +1,33 @@
+# Claude Code
+.claude/
+
+# Prompt / scratch docs
+*PROMPT*.md
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Node
+node_modules/
+dist/
+dist-ssr/
+*.local
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Backend (Gradle/Java)
+backend/build/
+backend/.gradle/
+backend/bin/
